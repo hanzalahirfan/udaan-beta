@@ -4,9 +4,9 @@ Platform for students and professionals. This invitation-only pilot provides car
 
 ## Hosted deployment
 
-Use a single free Docker web service on Render and an empty PostgreSQL database on Neon, both in Singapore. React builds in the first stage, then FastAPI serves the API and web interface from the same origin. The supplied render.yaml is a template for a fresh deployment. For a service created directly, manage environment variables in the dashboard and deploy the main branch manually. Do not create a second service.
+Use one free Docker service on Railway or Render with a dedicated Neon PostgreSQL database. React builds in the first stage, then FastAPI serves the API and web interface from the same origin. The supplied render.yaml is only for a fresh Render deployment. On Railway use the root Dockerfile, generate a public domain and set the health check to /api/health. Configure secrets privately before starting the app. Review commits before deploying. Do not create a second service.
 
-Configure UDAAN_BETA=true, DEMO_MODE=false, BACKGROUND_JOBS=true, OPENBLAS_NUM_THREADS=1 and OLLAMA_PARALLEL=3. The host provides PORT and RENDER_EXTERNAL_URL. Provide the following values through the service's private environment settings.
+Configure UDAAN_BETA=true, DEMO_MODE=false, BACKGROUND_JOBS=true, OPENBLAS_NUM_THREADS=1 and OLLAMA_PARALLEL=3. The host provides PORT and either RAILWAY_PUBLIC_DOMAIN or RENDER_EXTERNAL_URL. Set PUBLIC_URL to the full HTTPS origin if you need to override the default. Provide the following values through the service's private environment settings.
 
 | Setting | Purpose |
 | --- | --- |
@@ -25,7 +25,7 @@ For local development, run npm ci and npm run build in frontend. Install backend
 
 ## Pilot limits
 
-- Use small staggered test groups. The free host sleeps after inactivity. Budget for cold starts and watch free limits. Do not enable paid overages.
+- Use small staggered test groups. The free host sleeps after inactivity. Budget for cold starts and watch free limits. Do not enable paid overages. After three minutes without API activity, the worker pauses database checks. Reminders and scheduled account changes may be delayed until activity resumes.
 - New file contents are encrypted in PostgreSQL. The beta limits raw uploads to 3 MiB per tester and 320 MiB in total before encryption overhead.
 - Only opted-in adults use hosted generative AI. Recent chat and selected guidance facts may be sent to Cloudflare. Redaction cannot guarantee anonymity. Under-18 guidance uses library excerpts and rules with guardian controls. Job letters and mentor briefs use templates in hosted mode.
 - Search sends catalog topics and general locations to Tavily. Search excerpts may be incomplete. Verify dates, requirements and fees on the original site. Shared queries are cached for 24 hours and uncached requests are capped at 900 per UTC calendar month. A search can use two queries.
