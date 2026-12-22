@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: udaan-guidance-beta
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: UDAAN_BETA
+        value: "true"
+      - key: DEMO_MODE
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: BETA_INVITE
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: CF_ACCOUNT_ID
+        sync: false
+      - key: CF_API_TOKEN
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: OLLAMA_PARALLEL
+        value: "3"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: BACKGROUND_JOBS
+        value: "true"
